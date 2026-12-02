@@ -4,7 +4,7 @@
 
 - Họ và tên: Đỗ Thị Thu Hằng
 - MSSV: 2A202603840
-- Link repo và commit code đã chạy: https://github.com/ThuHang2604/K5-L3B-Track3-Day18-DoThiThuHang-2A202603840-MemorySystems4Agent     commit hash: 45ef1d8
+- Link repo và commit code đã chạy: https://github.com/ThuHang2604/K5-L3B-Track3-Day18-DoThiThuHang-2A202603840-MemorySystems4Agent     /commit hash: 45ef1d8
 - Môi trường chạy log: Python 3.13.14, Windows PowerShell; các bài test và benchmark chạy offline, không dùng API key.
 - Lệnh chạy từ root repo:
 
