@@ -1,0 +1,63 @@
+## Standard benchmark
+Dataset: lab/raw-data/conversations.json | conversations=10 | turns=101 | recall_questions=14 | threshold=600 | keep=4
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 2,676 | 12,002 | 0.000 | 1.00 | 0 | 0 |
+| Advanced | 3,077 | 25,086 | 1.000 | 5.00 | 606 | 0 |
+
+Recall chi tiết (B = Baseline, A = Advanced):
+- [conv-01] Mình tên gì và đồ uống yêu thích là gì?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-02] Nhắc lại style trả lời mình thích và đồ uống yêu thích của mình.  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-02] Tên mình là gì và mình thích kiểu trả lời như thế nào?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-03] Hiện tại mình đang ở đâu?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-04] Món ăn yêu thích của mình là gì và mình nuôi con gì?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-05] Bạn biết DũngCT là ai không? Hãy nhắc ngắn gọn tên và mối quan tâm chính của mình.  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-06] Hiện tại mình làm nghề gì và mình còn ở Huế không?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-06] Nếu phải chọn giữa nghề cũ và nghề mới, nghề hiện tại của mình là gì?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-07] Mình thích style trả lời như thế nào và hiện đang ở đâu?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-08] Đồ uống và món ăn yêu thích của mình là gì?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-08] Hiện tại mình đang ở đâu và mình nuôi con gì?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-09] Tóm tắt ngắn về mình: tên, nghề nghiệp hiện tại và hai mối quan tâm kỹ thuật chính.  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-10] Nhắc lại giúp mình: tên, nơi ở hiện tại, nghề nghiệp hiện tại, đồ uống yêu thích và style trả lời mình thích.  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [conv-10] Nhắc lại giúp mình: tên, món ăn yêu thích và mình nuôi con gì.  → B recall=0 q=1.0 | A recall=1 q=5.0
+
+User.md cuối suite của `dungct` (Advanced):
+```markdown
+# User Profile
+
+- Tên: DũngCT
+- Nơi ở hiện tại: Huế
+- Nghề nghiệp hiện tại: MLOps engineer
+- Style trả lời mong muốn: ngắn và có cấu trúc | ngắn gọn, có bullet và ví dụ thực chiến | ngắn gọn và có ví dụ thực tế như mình từng nhắc
+- Mối quan tâm kỹ thuật: chạy bộ và nghe lo-fi buổi tối | Python, AI agent và benchmark memory | markdown | Python, AI ứng dụng và cách trình bày có ví dụ thực chiến
+- Đồ uống yêu thích: cà phê sữa đá
+- Món ăn yêu thích: mì Quảng
+- Thú cưng: corgi tên Bơ
+```
+
+## Long-context stress benchmark
+Dataset: lab/raw-data/advanced_long_context.json | conversations=1 | turns=16 | recall_questions=3 | threshold=600 | keep=4
+
+| Agent | Agent tokens only | Prompt tokens processed | Cross-session recall | Response quality | Memory growth (bytes) | Compactions |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 2,916 | 23,340 | 0.000 | 1.00 | 0 | 0 |
+| Advanced | 3,115 | 10,651 | 1.000 | 5.00 | 705 | 20 |
+
+Recall chi tiết (B = Baseline, A = Advanced):
+- [stress-01] Sang thread mới rồi, nhắc lại giúp mình tên, nghề nghiệp hiện tại, nơi ở hiện tại và style trả lời mình thích.  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [stress-01] Nếu ai đó nhắc Huế, Hà Nội hay product manager, đâu mới là nghề nghiệp và nơi ở hiện tại của mình?  → B recall=0 q=1.0 | A recall=1 q=5.0
+- [stress-01] Nhắc lại giúp mình tên và style trả lời mình thích trong stress test này.  → B recall=0 q=1.0 | A recall=1 q=5.0
+
+User.md cuối suite của `dungct_stress` (Advanced):
+```markdown
+# User Profile
+
+- Tên: DũngCT Stress
+- Nơi ở hiện tại: Đà Nẵng
+- Nghề nghiệp hiện tại: MLOps engineer
+- Style trả lời mong muốn: 3 bullet ngắn, có ví dụ thực chiến, và ưu tiên so sánh trade-off | theo dạng 3 bullet ngắn, có ví dụ thực chiến, nhấn trade-off giữa recall và token cost | ngắn gọn theo 3 bullet có ví dụ thực chiến
+- Mối quan tâm kỹ thuật: so sánh giữa capex mở rộng và hiệu quả tiết kiệm bên phía nhu cầu | cách biến thông tin kỹ thuật thành quyết định vận hành | Python, AI ứng dụng, MLOps, và cách giải thích ngắn gọn thành 3 bullet có ví dụ thực chiến
+```
+
+Ghi chú: token là ước lượng ceil(ký tự/4) offline, không phải hoá đơn API; quality là heuristic 3×recall + 1 (≤120 token) + 1 (không né), thang 0–5.
